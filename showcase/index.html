@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>港硕教秘 · AI 学习助手</title>
+<style>
+  :root {
+    --ink: #17211d;
+    --muted: #5b6661;
+    --line: #e3e7e4;
+    --bg: #f7f8f7;
+    --card: #ffffff;
+    --accent: #0f766e;
+    --accent-soft: #e7f3f1;
+    --warn: #9a5b12;
+    --warn-soft: #faf1e4;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 22px; }
+  .band { border-top: 1px solid var(--line); }
+  .band:first-child { border-top: 0; }
+
+  header.band { background: var(--card); }
+  .head { padding: 54px 0 46px; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    margin: 0 0 14px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 1px;
+  }
+  h1 { font-size: 40px; line-height: 1.18; margin: 0 0 14px; font-weight: 800; }
+  h2 { font-size: 22px; line-height: 1.35; margin: 0 0 8px; font-weight: 750; }
+  h3 { font-size: 15px; margin: 0 0 6px; font-weight: 700; }
+  p { margin: 0 0 12px; }
+  .lede { font-size: 17px; color: #2d3833; max-width: 660px; margin: 0 0 18px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: #fff;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 5px 10px;
+  }
+  .chip svg { color: var(--accent); }
+
+  .section { padding: 42px 0; }
+  .section-head { margin-bottom: 24px; }
+  .section-head p { color: var(--muted); max-width: 680px; margin: 0; }
+
+  .pains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .pain {
+    padding: 4px 24px 4px 0;
+    border-left: 3px solid var(--accent-soft);
+    padding-left: 16px;
+  }
+  .pain + .pain { border-left-color: transparent; }
+  .pain .num { color: var(--accent); font-size: 13px; font-weight: 800; }
+  .pain p { color: var(--muted); margin: 4px 0 0; font-size: 14px; }
+
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .step {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 14px 14px;
+  }
+  .step .n {
+    width: 24px; height: 24px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--accent-soft); color: var(--accent);
+    border-radius: 6px; font-size: 13px; font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .step b { display: block; font-size: 14px; margin-bottom: 3px; }
+  .step span { color: var(--muted); font-size: 12.5px; }
+
+  .mock {
+    background: #eef0ef;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(23, 33, 29, 0.05);
+  }
+  .mock-bar {
+    display: flex; align-items: center; gap: 7px;
+    background: #f4f6f4;
+    border-bottom: 1px solid var(--line);
+    padding: 9px 12px;
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #d6dad8; }
+  .mock-url {
+    flex: 1; max-width: 260px; margin: 0 auto;
+    background: #fff; border: 1px solid var(--line); border-radius: 6px;
+    color: var(--muted); font-size: 12px; text-align: center; padding: 3px 8px;
+  }
+  .mock-body { display: grid; grid-template-columns: 190px 1fr; min-height: 360px; }
+  .mock-side { background: #fbfcfb; border-right: 1px solid var(--line); padding: 12px 10px; }
+  .mock-side .course { font-size: 13px; font-weight: 700; padding: 7px 9px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); margin-bottom: 6px; }
+  .mock-side .item { font-size: 12.5px; color: var(--muted); padding: 6px 9px; border-radius: 6px; }
+  .mock-main { padding: 16px 18px; background: #fff; }
+  .mock-label { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; margin-bottom: 10px; }
+  .line { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; border-bottom: 1px solid var(--line); padding: 8px 0; font-size: 13px; }
+  .line .en { color: var(--ink); }
+  .line .zh { color: var(--muted); }
+  .module {
+    margin-top: 14px; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px;
+    background: #fbfcfb;
+  }
+  .module b { font-size: 13px; }
+  .module p { color: var(--muted); font-size: 12.5px; margin: 4px 0 0; }
+
+  .table-scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--card); }
+  th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: #f4f6f4; font-weight: 700; white-space: nowrap; }
+  td:first-child { white-space: nowrap; font-weight: 700; }
+  td.fix { background: var(--accent-soft); }
+
+  .maps { list-style: none; margin: 0; padding: 0; }
+  .maps li { display: grid; grid-template-columns: 150px 1fr; gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .maps li:last-child { border-bottom: 0; }
+  .maps b { color: var(--accent); font-weight: 700; }
+  .maps span { color: var(--muted); font-size: 14px; }
+
+  footer.band { background: var(--card); }
+  .foot { padding: 34px 0 44px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; }
+  .foot p { color: var(--muted); font-size: 13.5px; margin: 0; }
+  .links { display: flex; gap: 18px; font-size: 14px; font-weight: 600; }
+
+  @media (max-width: 760px) {
+    h1 { font-size: 30px; }
+    .lede { font-size: 16px; }
+    .pains { grid-template-columns: 1fr; gap: 18px; }
+    .pain { border-left: 3px solid var(--accent-soft); padding-left: 14px; }
+    .flow { grid-template-columns: 1fr; }
+    .mock-body { grid-template-columns: 1fr; }
+    .mock-side { border-right: 0; border-bottom: 1px solid var(--line); }
+    .maps li { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap head">
+    <span class="eyebrow">个人项目 · 每天在用</span>
+    <h1>港硕教秘 · AI 学习助手</h1>
+    <p class="lede">把每周 4 次、每次 3 小时的中英粤混讲课堂，自动整理成逐字稿、中文讲解、结构化笔记和复习题。从真实痛点出发，自己定义产品，借助 AI 落地，并持续测试迭代。</p>
+    <div class="chips">
+      <span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>本地 Whisper 转写</span>
+      <span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M4 7h16v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path d="M8 12h8M8 16h5"/></svg>OCR 课件板书</span>
+      <span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.7H20l-4.9 3.6 1.9 5.7-5-3.6-5 3.6 1.9-5.7L4 8.7h6.1Z"/></svg>DeepSeek 讲解</span>
+      <span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>FastAPI + React</span>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap section">
+    <div class="section-head">
+      <h2>解决的真实问题</h2>
+      <p>产品来自我在香港读硕的真实场景，不是凭空假设的需求。</p>
+    </div>
+    <div class="pains">
+      <div class="pain">
+        <div class="num">01</div>
+        <h3>三语混讲</h3>
+        <p>课堂英语、普通话、粤语混着讲，通用转写工具识别差。</p>
+      </div>
+      <div class="pain">
+        <div class="num">02</div>
+        <h3>资料碎片</h3>
+        <p>录音、课件、板书、同传文档分散，课后整理要一整天。</p>
+      </div>
+      <div class="pain">
+        <div class="num">03</div>
+        <h3>整理低效</h3>
+        <p>逐字稿、笔记、复习题、考试重点需要反复手工梳理。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap section">
+    <div class="section-head">
+      <h2>完整 AI 工作流</h2>
+      <p>本地与云端双通道：敏感、大体积的音频本地处理，低频高质量讲解走云端。</p>
+    </div>
+    <div class="flow">
+      <div class="step"><div class="n">1</div><b>上传</b><span>录音、课件、PPT、PDF、图片，按课程与周次组织。</span></div>
+      <div class="step"><div class="n">2</div><b>本地转写</b><span>Whisper 转英文与口语粤语，分段合并，支持中止重来。</span></div>
+      <div class="step"><div class="n">3</div><b>本地 OCR</b><span>印刷字、手写中文、图表文字，保留图片位置。</span></div>
+      <div class="step"><div class="n">4</div><b>云端讲解</b><span>DeepSeek 生成翻译、讲解、笔记、复习题、考试重点。</span></div>
+      <div class="step"><div class="n">5</div><b>质检导出</b><span>AI 稿与同传文档交叉校准，确认后才替换，导出 PDF / Word。</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap section">
+    <div class="section-head">
+      <h2>产品界面示意</h2>
+      <p>完整能力在本地运行，前端可在线预览。</p>
+    </div>
+    <div class="mock">
+      <div class="mock-bar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <div class="mock-url">127.0.0.1 · 港硕教秘</div>
+      </div>
+      <div class="mock-body">
+        <aside class="mock-side">
+          <div class="course">SOSC 8002 · 应用心理学</div>
+          <div class="item">第 1 周 · 课程导论</div>
+          <div class="item">第 2 周 · 研究方法</div>
+          <div class="item">第 3 周 · 组织行为</div>
+          <div class="item" style="color:var(--ink)">逐字稿</div>
+          <div class="item" style="color:var(--ink)">复盘模块</div>
+          <div class="item" style="color:var(--ink)">词汇库</div>
+        </aside>
+        <main class="mock-main">
+          <div class="mock-label">第 2 周 · 逐字稿（中英对照）</div>
+          <div class="line"><span class="en">Reliability means consistency over time.</span><span class="zh">信度指的是测量结果在时间上的稳定性。</span></div>
+          <div class="line"><span class="en">We separate validity from reliability.</span><span class="zh">我们把效度和信度区分开。</span></div>
+          <div class="line"><span class="en">Cronbach's alpha is one indicator.</span><span class="zh">克隆巴赫系数是其中一种指标。</span></div>
+          <div class="module">
+            <b>本课复盘 · 自动生成</b>
+            <p>核心概念 4 个 · 老师讲解 6 段 · 复习题 5 道 · 考试重点 3 条，可单独导出 Word / PDF。</p>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap section">
+    <div class="section-head">
+      <h2>测试与迭代</h2>
+      <p>第一课真实使用即发现 5 类问题，逐一定位、修复并回归验证。</p>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>问题</th><th>定位</th><th>修复与回归</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>逐句转写</td><td>整段连排，难以对照定位</td><td class="fix">按句分段、中英对照，支持中止 / 重来；全量重跑通过</td></tr>
+          <tr><td>繁体粤语</td><td>粤语口语与繁体混排识别差</td><td class="fix">补口语粤语原字处理与规范翻译；回归通过</td></tr>
+          <tr><td>模块故障</td><td>复盘模块生成中断、内容缺块</td><td class="fix">拆批生成 + 完整性校验；不再缺块</td></tr>
+          <tr><td>上传入口</td><td>上传后无反馈，容易重复传</td><td class="fix">增加进度、状态与失败重试；回归通过</td></tr>
+          <tr><td>质检校准</td><td>AI 稿可能带幻觉</td><td class="fix">AI 稿与同传文档交叉校准，确认后才替换；把幻觉挡在交付前</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap section">
+    <div class="section-head">
+      <h2>能力对应</h2>
+      <p>与产品助理岗位职责逐条对应。</p>
+    </div>
+    <ul class="maps">
+      <li><b>产品测试</b><span>真机跑通完整业务流程，逐环节确认功能符合实际使用。</span></li>
+      <li><b>用户视角</b><span>产品就是给自己用的，痛点真实，不好用第一个弃用的就是我。</span></li>
+      <li><b>问题清单与优化</b><span>发现问题、定位、修复、回归验证的闭环跟进落地。</span></li>
+      <li><b>AI 工作流</b><span>本地转写 + 云端讲解双通道，用 Codex / Claude 辅助搭建与迭代。</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap foot">
+    <p>从真实痛点出发、自己定义产品、借助 AI 落地、并持续测试迭代的完整闭环。</p>
+    <div class="links">
+      <a href="https://github.com/YoyO-Yy520/hk-study-agent">GitHub</a>
+      <a href="https://yoyo-yy520.github.io/hk-study-agent/">在线预览</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

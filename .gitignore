@@ -1,0 +1,28 @@
+__pycache__/
+*.pyc
+*.bak
+*.log
+.DS_Store
+
+# secrets & env
+.secrets/
+.env
+.env.*
+
+# python
+backend/.venv/
+backend/data/
+backend/models_cache/
+backend/.pip-cache/
+
+# node
+frontend/node_modules/
+frontend/dist-app/
+.npm-cache/
+.npm-cache-github/
+.vite-cache/
+
+# data & artifacts
+*.db
+*.sqlite*
+mobile-source*.zip
