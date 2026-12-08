@@ -83,7 +83,8 @@ npm run dev
 ## 在线预览
 
 - 项目主页（README 即展示页）：<https://github.com/YoyO-Yy520/hk-study-agent>
-- 展示页源码：[`showcase/index.html`](showcase/index.html)，可在仓库查看或本地打开
+- 在线展示页：<https://yoyo-yy520.github.io/hk-study-agent-showcase/>
+- 展示页源码：[`showcase/index.html`](showcase/index.html)
 - 移动端应用（已上线）：<https://yoyo-yy520.github.io/hk-study-agent/>
 
 > 核心转写、OCR 与讲解能力依赖本地环境运行，在线可查看的是项目说明与移动端前端。
