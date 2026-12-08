@@ -2,12 +2,6 @@ name: deploy-mobile
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'frontend/**'
-      - 'showcase/**'
-      - '.github/workflows/deploy-mobile.yml'
 
 permissions:
   contents: read
